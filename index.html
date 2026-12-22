@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="イラストレーターのポートフォリオサイト">
+  <title>Illustration Portfolio</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --paper: #fffefa;
+      --ink: #24231f;
+      --muted: #77746d;
+      --line: #e5e2da;
+      --accent: #a66b4d;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    header {
+      height: 78px; display: flex; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid var(--line);
+    }
+    .logo { font-size: 15px; font-weight: 800; letter-spacing: .18em; }
+    nav { display: flex; gap: 30px; font-size: 11px; letter-spacing: .13em; }
+    nav a { color: var(--muted); transition: color .2s; }
+    nav a:hover { color: var(--accent); }
+    .hero { padding: 82px 0 74px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+    .eyebrow { color: var(--accent); font-size: 10px; letter-spacing: .24em; font-weight: 700; }
+    h1 { margin: 15px 0 18px; font-size: clamp(42px, 6vw, 76px); line-height: 1.05; letter-spacing: -.055em; font-weight: 800; }
+    .hero p { max-width: 430px; color: var(--muted); font-size: 14px; }
+    .hero-art {
+      min-height: 350px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #e8d9cb, #d5c6b8 48%, #b8c1b6);
+      display: grid; place-items: center;
+    }
+    .hero-art::before {
+      content: "MAIN VISUAL"; color: rgba(255,255,255,.85);
+      font-size: 12px; letter-spacing: .25em; font-weight: 700;
+      border: 1px solid rgba(255,255,255,.65); padding: 12px 18px;
+    }
+    .hero-art::after {
+      content: ""; position: absolute; width: 280px; height: 280px;
+      border: 1px solid rgba(255,255,255,.4); border-radius: 50%;
+      transform: translate(35%, 35%);
+    }
+    .section { padding: 48px 0 82px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 28px; }
+    .section-head h2 { margin: 0; font-size: 28px; letter-spacing: -.04em; }
+    .section-head span { color: var(--muted); font-size: 10px; letter-spacing: .2em; }
+    .filters { display: flex; gap: 9px; flex-wrap: wrap; margin: 0 0 24px; }
+    .filter {
+      border: 1px solid var(--line); background: transparent; color: var(--muted);
+      padding: 7px 14px; border-radius: 30px; font: inherit; font-size: 11px; cursor: pointer;
+    }
+    .filter.active, .filter:hover { background: var(--ink); color: white; border-color: var(--ink); }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .work { background: var(--paper); border: 1px solid var(--line); padding: 9px; transition: transform .2s, box-shadow .2s; }
+    .work:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(30,25,20,.07); }
+    .work[hidden] { display: none; }
+    .work img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #e9e5dc; }
+    .work-info { padding: 12px 5px 5px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .work-title { font-size: 12px; font-weight: 700; }
+    .work-type { color: var(--muted); font-size: 9px; letter-spacing: .12em; }
+    .about {
+      background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 62px 0;
+    }
+    .about-inner { display: grid; grid-template-columns: .7fr 1.3fr; gap: 60px; }
+    .about h2 { margin: 0; font-size: 28px; }
+    .about p { margin: 0; color: var(--muted); font-size: 13px; max-width: 650px; }
+    .contact { text-align: center; padding: 75px 0 85px; }
+    .contact h2 { font-size: 30px; margin: 0 0 10px; }
+    .contact p { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+    .button { display: inline-block; background: var(--ink); color: white; padding: 12px 25px; font-size: 11px; letter-spacing: .12em; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 10px; }
+    .footer-inner { display: flex; justify-content: space-between; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      header { height: 68px; }
+      nav { gap: 13px; font-size: 9px; }
+      .hero { padding: 52px 0 45px; grid-template-columns: 1fr; gap: 28px; }
+      .hero-art { min-height: 250px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .section { padding: 35px 0 55px; }
+      .about-inner { grid-template-columns: 1fr; gap: 18px; }
+      .section-head h2 { font-size: 24px; }
+    }
+    @media (max-width: 390px) {
+      nav { gap: 8px; }
+      .logo { font-size: 12px; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <!-- TODO: 下の YOUR NAME を活動名に変更 -->
+    <a class="logo" href="#">YOUR NAME / PORTFOLIO</a>
+    <nav>
+      <a href="#works">WORKS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <div class="eyebrow">ILLUSTRATION PORTFOLIO</div>
+        <h1>Draw the<br>World.</h1>
+        <p>キャラクターイラストを中心に、物語を感じる一枚絵や漫画表現を制作しています。</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="メインビジュアル差し替えエリア"></div>
+    </section>
+
+    <section class="section wrap" id="works">
+      <div class="section-head">
+        <h2>Selected Works</h2>
+        <span>作品一覧 / 2026</span>
+      </div>
+      <div class="filters" aria-label="作品カテゴリー">
+        <button class="filter active" data-filter="all">ALL</button>
+        <button class="filter" data-filter="girls">GIRLS</button>
+        <button class="filter" data-filter="characters">CHARACTERS</button>
+        <button class="filter" data-filter="manga">MANGA</button>
+        <button class="filter" data-filter="background">BACKGROUND</button>
+      </div>
+      <div class="gallery">
+        <!-- 画像は images/work-01.jpg などに差し替えてください -->
+        <article class="work" data-category="girls">
+          <img src="images/work-01.jpg" alt="美少女キャラクター作品">
+          <div class="work-info"><span class="work-title">Illustration 01</span><span class="work-type">GIRLS</span></div>
+        </article>
+        <article class="work" data-category="characters">
+          <img src="images/work-02.jpg" alt="男性キャラクター作品">
+          <div class="work-info"><span class="work-title">Illustration 02</span><span class="work-type">CHARACTERS</span></div>
+        </article>
+        <article class="work" data-category="manga">
+          <img src="images/work-03.jpg" alt="漫画作品">
+          <div class="work-info"><span class="work-title">Manga 01</span><span class="work-type">MANGA</span></div>
+        </article>
+        <article class="work" data-category="background">
+          <img src="images/work-04.jpg" alt="背景作品">
+          <div class="work-info"><span class="work-title">Background 01</span><span class="work-type">BACKGROUND</span></div>
+        </article>
+        <article class="work" data-category="girls">
+          <img src="images/work-05.jpg" alt="美少女キャラクター作品">
+          <div class="work-info"><span class="work-title">Illustration 03</span><span class="work-type">GIRLS</span></div>
+        </article>
+        <article class="work" data-category="characters">
+          <img src="images/work-06.jpg" alt="キャラクター作品">
+          <div class="work-info"><span class="work-title">Illustration 04</span><span class="work-type">CHARACTERS</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-inner">
+        <h2>About</h2>
+        <p>イラストレーターとして、キャラクターデザイン・一枚絵・漫画などを制作しています。<br><br>ここに活動拠点、得意分野、使用ソフト、経歴などを追加できます。</p>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact">
+      <div class="eyebrow">GET IN TOUCH</div>
+      <h2>Contact</h2>
+      <p>お仕事のご相談・お問い合わせはこちら。</p>
+      <!-- TODO: 自分のSNSまたは問い合わせフォームのURLに変更 -->
+      <a class="button" href="https://skima.jp/" target="_blank" rel="noopener">CONTACT / SKIMA</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© YOUR NAME</span>
+      <span>ILLUSTRATION PORTFOLIO</span>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter");
+    const works = document.querySelectorAll(".work");
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+        filterButtons.forEach(item => item.classList.toggle("active", item === button));
+        works.forEach(work => {
+          work.hidden = selected !== "all" && work.dataset.category !== selected;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
